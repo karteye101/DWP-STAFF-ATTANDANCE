@@ -39,7 +39,11 @@ jobs:
         run: |
           mkdir project
           unzip source.zip -d project
-
+      - name: Fix Java imports
+        run: |
+          FILE="project/app/src/main/java/com/dwp/attendance/MainActivity.java"
+          sed -i 's/java.security.spec.PBEKeySpec/javax.crypto.spec.PBEKeySpec/g' "$FILE"
+          sed -i '/^package /a import android.app.DownloadManager;' "$FILE"
       - name: Build debug APK
         run: gradle -p project assembleDebug
 
